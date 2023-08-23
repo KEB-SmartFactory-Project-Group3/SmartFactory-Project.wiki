@@ -126,16 +126,88 @@ export default ProductionManagement;
 ```
 </details>
 
+
+### 🛠️ Backend code 
+<details>
+  <summary>Entity(OperationStop)</summary>
+<pre>
+<code>
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "oprationstop")
+public class OperationStop {
+    @Id
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
+    private Timestamp operationStopTime;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:MM:SS")
+    private Time operationTime;
+    private String userName;
+    private String reason;
+    private double nowRate;
+}
+</code>
+</pre>
+</details>
+
+<details>
+  <summary>Controller(OperationStopController)</summary>
+<pre>
+<code>
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/operationstop")
+public class OperationStopController {
+
+    private final OperationStopService operationStopService;
+    @GetMapping("/totallist")
+    public ResponseEntity<List<OperationStop>> getAllOperationStops() {
+        return ResponseEntity.ok(operationStopService.findAllOperationStop());
+    }
+}
+
+</code>
+</pre>
+</details>
+
+<details>
+  <summary>Service(OperationStopService)</summary>
+<pre>
+<code>
+@Service
+@RequiredArgsConstructor
+public class OperationStopService {
+
+    private final OperationStopRepository operationStopRepository;
+
+    public List<OperationStop> findAllOperationStop() {
+        return operationStopRepository.findAll();
+    }
+}
+</code>
+</pre>
+</details>
+
+<details>
+  <summary>Repository(OperationStopRepository)</summary>
+<pre>
+<code>
+@EnableJpaRepositories
+@Repository
+public interface OperationStopRepository extends JpaRepository<OperationStop, Timestamp> {
+
+}
+
+</code>
+</pre>
+</details>
+
 ---
 
 ### 🖼️ View
 <details>
   <summary>Image</summary>
 </details>
-
-
-
-
-
-
 
