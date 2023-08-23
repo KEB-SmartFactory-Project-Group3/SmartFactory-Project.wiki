@@ -112,7 +112,8 @@ public class DuplicateIdException extends Throwable {
 
 ### 🖼️ View
 <details>
-  <summary>Image</summary>
+  <summary>Error page Image</summary>
+<img alt="" src="https://github.com/KEB-SmartFactory-Project-Group3/SmartFactory-Project/blob/image/Image/Error/error-page.png">
 </details>
 
 
