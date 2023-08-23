@@ -54,6 +54,58 @@ export default ErrorPage;
 ```
 </details>
 
+### 🛠️ Backend code  
+<details>
+  <summary>ExceptionHandlerController</summary>
+<pre>
+<code>
+@RestControllerAdvice
+public class ExceptionHandlerController {
+
+    @ExceptionHandler(DuplicateIdException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateIdException(DuplicateIdException e) {
+        ErrorResponse errorResponse = new ErrorResponse(e.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException e) {
+        ErrorResponse errorResponse = new ErrorResponse(e.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+}
+</code>
+</pre>
+</details>
+
+<details>
+  <summary>ErrorResponse</summary>
+<pre>
+<code>
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class ErrorResponse {
+    private String message;
+}
+</code>
+</pre>
+</details>
+
+<details>
+  <summary>DuplicateIdException</summary>
+<pre>
+<code>
+public class DuplicateIdException extends Throwable {
+    public DuplicateIdException(String message) {
+        super(message);
+    }
+}
+</code>
+</pre>
+</details>
+
 ---
 
 ### 🖼️ View
