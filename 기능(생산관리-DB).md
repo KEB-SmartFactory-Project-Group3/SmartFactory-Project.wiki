@@ -208,6 +208,7 @@ public interface OperationStopRepository extends JpaRepository<OperationStop, Ti
 
 ### 🖼️ View
 <details>
-  <summary>Image</summary>
+  <summary>production management Image</summary>
+<img alt="" src="https://github.com/KEB-SmartFactory-Project-Group3/SmartFactory-Project/blob/image/Image/Management/production%20management.jpg">
 </details>
 
